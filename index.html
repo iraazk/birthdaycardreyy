@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <meta name="description" content="Kartu ucapan ulang tahun spesial!">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <audio id="bg-music" loop src="assets/music.webm"></audio>
+
+    <!-- Background Doodles -->
+    <div class="doodles-container"></div>
+
+    <main class="app-container">
+        
+        <!-- Scene 1: The Tease -->
+        <section class="scene active" id="scene-tease">
+            <h1 class="title tease-title">Woy, liat sini bentar deh! 👉👈</h1>
+            <div class="mascot-wrapper float-anim">
+                <img src="assets/mascot_closed_box.png" alt="Mascot with a gift" class="mascot-img shadow-drop">
+            </div>
+            <button class="btn primary-btn bounce-in" id="btn-tease">Apaan tuh?</button>
+        </section>
+
+        <!-- Scene 2: The Chase -->
+        <section class="scene" id="scene-chase">
+            <h2 class="title chase-title">Hihihi, coba buka kado ini kalo bisa! 🏃‍♂️💨</h2>
+            <div class="mascot-wrapper">
+                <img src="assets/mascot_closed_box.png" alt="Mascot with a gift" class="mascot-img">
+                <button class="btn run-away-btn" id="btn-chase">Buka Kado</button>
+            </div>
+        </section>
+
+        <!-- Scene 3: The Reveal -->
+        <section class="scene" id="scene-reveal">
+            <div class="mascot-wrapper pop-in-anim">
+                <img src="assets/mascot_open_box.png" alt="Mascot opening gift" class="mascot-img">
+            </div>
+            <div class="card card-pop">
+                <div class="card-content">
+                    <h1 class="card-title">Happy birthday yaa mas. 🎈</h1>
+                    <p class="card-text">
+                        Semoga di umur ini kamu selalu sehat, panjang umur, rezekinya lancar, semua urusan dipermudah, dan semua yang lagi kamu usahain bisa tercapai satu persatu.
+                    </p>
+                    <p class="card-text">
+                        Semoga kamu tetap jadi pribadi yang baik, kuat, dan selalu dikelilingi orang-orang yang baik sama kamu. Aku bener-bener berharap yang terbaik buat kamu.
+                    </p>
+                    <p class="card-text">
+                        Semoga tahun ini lebih banyak bahagianya daripada sedih, lebih banyak tawanya daripada kecewa. Semoga semua doa baik yang kamu simpen dikabulin.
+                    </p>
+                    <p class="card-text highlight">
+                        Semoga hari ini jadi hari yang indah buat kamu. ✨
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+:root {
+    --sage-light: #E0E7E1;
+    --sage-base: #9CB49F;
+    --sage-dark: #7A907D;
+    --cream-light: #FFFDF7;
+    --cream-base: #F7F4EB;
+    --text-dark: #4A5D4E;
+    
+    --font-handwritten: 'Caveat', cursive;
+    --font-sans: 'Quicksand', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cream-base);
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Doodles */
+.doodles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+}
+
+.doodle {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.doodle.star { color: #E8D385; }
+.doodle.leaf { color: var(--sage-base); }
+.doodle.balloon { color: #F0B3B3; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* Layout */
+.app-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.scene {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.scene.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Typography */
+.title {
+    font-family: var(--font-handwritten);
+    font-size: 3rem;
+    color: var(--sage-dark);
+    margin-bottom: 2rem;
+    line-height: 1.2;
+}
+
+/* Mascot */
+.mascot-wrapper {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mascot-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Buttons */
+.btn {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+    outline: none;
+}
+
+.primary-btn {
+    background-color: var(--sage-base);
+    color: white;
+    box-shadow: 0 4px 15px rgba(156, 180, 159, 0.4);
+}
+
+.primary-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 6px 20px rgba(156, 180, 159, 0.6);
+    background-color: var(--sage-dark);
+}
+
+.primary-btn:active {
+    transform: scale(0.95);
+}
+
+/* Run away button for scene 2 */
+.run-away-btn {
+    position: absolute;
+    bottom: -20px; /* Initially at the bottom of the mascot */
+    background-color: #E8837D; /* Playful red/pink */
+    color: white;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(232, 131, 125, 0.4);
+    z-index: 10;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Card Reveal */
+.card {
+    background: var(--cream-light);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(122, 144, 125, 0.15);
+    border: 2px solid var(--sage-light);
+    position: relative;
+    margin-top: 1rem;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 2px dashed var(--sage-base);
+    border-radius: 24px;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+.card-title {
+    font-family: var(--font-handwritten);
+    font-size: 3.5rem;
+    color: var(--sage-dark);
+    margin-bottom: 1.5rem;
+}
+
+.card-text {
+    font-family: var(--font-handwritten);
+    font-size: 1.8rem;
+    line-height: 1.4;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.card-text.highlight {
+    font-weight: 700;
+    color: var(--sage-dark);
+    margin-top: 1.5rem;
+    font-size: 2.2rem;
+}
+
+/* Animations */
+.bounce-in {
+    animation: bounceIn 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.float-anim {
+    animation: floatAnim 4s ease-in-out infinite;
+}
+
+@keyframes floatAnim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.shadow-drop {
+    filter: drop-shadow(0 15px 15px rgba(122, 144, 125, 0.2));
+}
+
+.pop-in-anim {
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transform: scale(0);
+}
+
+.card-pop {
+    animation: slideUpFade 0.8s 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes slideUpFade {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .card-title {
+        font-size: 2.8rem;
+    }
+    
+    .card-text {
+        font-size: 1.5rem;
+    }
+    
+    .mascot-wrapper {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .card {
+        padding: 1.5rem;
+    }
+}
